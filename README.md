@@ -50,6 +50,33 @@ cd patient-activity-monitor
 pip install -r requirements.txt
 ```
 
+### Quick Hosted Demo (uses my deployed backend + Firestore)
+
+If you just want to **exercise the system against my running backend and database**, you don’t need any Google Cloud setup:
+
+- **Server** (already running):  
+  `https://patient-activity-monitor-391620084738.us-central1.run.app`
+
+- **Run the simulator against my backend**:
+
+```bash
+python -m client.simulator --users 5 --duration 60 --url https://patient-activity-monitor-391620084738.us-central1.run.app
+```
+
+This sends simulated step data to my deployed API, which writes into my Firestore database.  
+You can also hit the public API directly (no auth required) with tools like `curl` or a browser:
+
+```bash
+# Health check
+curl https://patient-activity-monitor-391620084738.us-central1.run.app/health
+
+# Example user stats (replace user_0001 with any simulated user)
+curl https://patient-activity-monitor-391620084738.us-central1.run.app/api/users/user_0001/stats
+```
+
+For security reasons, direct console access to the Firestore project is not public, but the API exposes
+the relevant statistics and history.
+
 ### Running the System Locally
 
 #### Start the Server (local SQLite)
