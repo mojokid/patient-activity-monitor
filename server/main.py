@@ -2,7 +2,6 @@
 FastAPI application for Patient Activity Monitoring System.
 """
 from fastapi import FastAPI, Depends, HTTPException
-from fastapi.responses import JSONResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 from pydantic import BaseModel, Field
 from datetime import datetime, date
